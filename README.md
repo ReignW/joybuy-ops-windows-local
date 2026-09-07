@@ -1,81 +1,54 @@
 # joybuy-ops-windows-local
 
-Joybuy 运营工作台 Windows 本地版。
+Joybuy Operations Console for Windows local use.
 
-一个本地运行的补货、供应商寻源和价格促销管理工具。数据保存在项目内的
-`data/joybuy_ops.db`，不会上传到外部服务。
+This is a local desktop-style package for replenishment, supplier sourcing, and pricing / promotion review. Each colleague runs the app on their own Windows laptop, and imported business data stays on that laptop.
 
-## 启动
+## How To Use
 
-macOS 双击 `start.command`，或在终端运行：
+1. Open the GitHub repository.
+2. Go to **Releases**.
+3. Download `Joybuy-Ops-Windows.zip` from the latest Windows release.
+4. Unzip the file.
+5. Double-click `Joybuy Ops.exe`.
+6. The browser opens:
 
-```bash
-cd /path/to/joybuy-ops
-python3 server.py
+```text
+http://127.0.0.1:8765/
 ```
 
-浏览器访问 `http://127.0.0.1:8765`。终端窗口需要保持打开；关闭终端或按
-`Control+C` 即可停止。
+## Where Data Is Stored
 
-## 每日工作流
+The GitHub repository does not contain business data.
 
-1. 在“数据维护”导入当天的 `base.csv`。底表会整表替换。
-2. 有新报价时导入供应商 CSV 或 XLSX。系统按标准化 EAN + 供应商覆盖或新增，
-   不会删除其他旧报价。
-3. 直供规则有变化时下载模板、填写并导入。
-4. SOA 有变化时下载模板、填写并导入。本次文件涉及的品牌会先删除其历史 SOA，
-   再按 SKU 写入本次数据；其他品牌不受影响。
-5. 按需导入“真实库存/库龄底表”。它是独立来源，整表替换，不覆盖日常 base 表。
-6. 打开“补货建议”，处理建议补货和需要寻源的商品，按当前筛选结果导出 CSV。
-7. 打开“价格与促销”，处理调价和异常商品，按当前筛选结果导出 CSV。
-8. 在“参数配置”修改 FCST、毛利、VAT、库龄阈值和价格等规则。
+After a user imports files, local data is stored on that user's own Windows computer:
 
-## 页面功能
+```text
+%LOCALAPPDATA%\JoybuyOps\data\joybuy_ops.db
+```
 
-- 右上角 `EN / 中文` 可切换中英文界面，选择会保存在当前浏览器。
-- 供应商报价卡片提供“清空报价”。该操作只清空供应商报价，不影响底表、直供规则、
-  SOA 或参数；清空后可重新导入报价。
-- 补货建议支持按建议供应商和风险类型筛选。推荐供应商下同时显示符合毛利要求的
-  第二、第三名报价。
-- 默认隐藏不需要补货或不需要调价的商品；直接搜索 SKU、名称、品牌或 EAN 时仍会返回。
-- “仅导出无风险补货”只导出建议补货数量大于 0 且没有任何风险提示的商品。
-- 补货和价格模块必须先选择国家并输入 ERP 账号，再点击“开始计算”。
-- ERP 同时精确匹配底表的 `purchaser_erp_acct` 和 `saler_erp_acct`，任一匹配即可。
-- ERP 匹配到 SKU 后，会聚合该 SKU 在所选国家的全部仓库行，不跨国家合并。
-- 更改国家或 ERP 后，旧结果立即失效，必须重新计算；导出文件包含国家和 ERP。
-- 品牌主数据支持多个品牌。本次导入文件如果包含 `Brand/品牌` 列，只替换该文件涉及的品牌；
-  旧 Apple 模板没有品牌列时默认归为 `Apple`。
-- 价格与促销模块排除“可用库存为 0 且在途为 0”的商品。
-- 真实库存/库龄底表导入时会自动扫描 Excel 工作表，优先识别名称含 `库存底表` 且包含
-  `SKU_ID/SKU` 与 `Aged_Amt_*` 字段的 sheet；例如会自动选中 `98 库存底表`。
-- 价格与促销新增“长库龄库存”风险。配置 `长库龄风险阈值天数 = 60` 时，系统汇总
-  `60-90` 及之后库龄桶的金额；金额大于 0 即进入风险筛选。
-- 含在途库存金额 = `(canuse_qtty + intransit_qtty) × org_inventory_unit_price`。
-- 页面展示底表含税成本；毛利和建议价仍按原有未税成本逻辑计算。
-- Brand Focus 中的“仓报价”来自底表 `org_inventory_unit_price` 和 `org_inventory_unit_price_vat`。
-- Brand Focus 中可用周转 = `可用库存 ÷ FCST日销`；含在途周转 =
-  `(可用库存 + 在途) ÷ FCST日销`；FCST Mix = `当前行或系列FCST数量 ÷ 当前筛选结果总FCST数量`。
-- FCST 周转天数 = `(canuse_qtty + intransit_qtty) ÷ FCST 日销`。
-- HERO SKU 在当前国家与 ERP 范围内计算；进入库存金额榜或 FCST 销售金额榜的
-  配置前 X% 即被标记为 HERO，并可在补货和价格模块筛选。
+This includes base tables, supplier quotes, SOA / MSRP data, direct-supply rules, brand master data, and inventory-aging data.
 
-## 数据规则
+## Included Modules
 
-- EAN 始终按文本处理，并移除前导零后匹配。因此 `001` 与 `1` 相同。
-- 同一 SKU 的 UPC 和 Barcode 都参加供应商报价匹配；SOA 按 SKU 精确匹配。
-- 未上架、有货未促销或促销价等于 JD 价的商品不会被直接排除。
-- 非直供补货使用近期有效毛利判断；直供商品不受负毛利底线过滤。
-- FCST 使用 7 天、第 8-14 天、第 15-30 天有效日销加权，并用 30 天有效日均限制极端值。
-- 推荐补货 = FCST - 在途 - 可用库存。
+- Data import and maintenance
+- Supplier quote management
+- Replenishment recommendations
+- Brand Focus
+- Pricing & Promotion
+- Configurable business parameters
 
-## 已退役模块
+## Important Notes
 
-- 品牌报数系统已从当前工作台移除。页面入口、报数基线导入、周度入库导入、
-  报数生成、调数和品牌周报 ZIP 导出均不再开放。
-- 历史报数数据表暂时保留在本地数据库中，仅用于必要时追溯，不参与当前页面计算。
+- The `.exe` is not committed directly into the source-code file list.
+- GitHub Actions builds the Windows `.exe` automatically after each push to `main`.
+- The ready-to-use Windows package is published under **Releases** as `Joybuy-Ops-Windows.zip`.
+- If a colleague only downloads the source code, they will not see the packaged `.exe`.
 
-## 兼容性
+## Manual Fallback
 
-- CSV：支持 UTF-8、GB18030、Windows 常见编码及逗号/分号/制表符分隔。
-- Excel：支持 `.xlsx` 和 `.xlsm` 的第一个工作表。
-- 旧版 `.xls` 请先另存为 `.xlsx` 或 CSV。
+If the executable package is unavailable, install Python 3 on Windows and run:
+
+```bat
+start_windows.bat
+```

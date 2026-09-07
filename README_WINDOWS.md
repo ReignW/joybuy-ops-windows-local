@@ -4,7 +4,7 @@ This package is designed for local use on a colleague's Windows laptop.
 
 ## What the user sees
 
-- Download the release artifact from GitHub.
+- Download `Joybuy-Ops-Windows.zip` from GitHub Releases.
 - Unzip it.
 - Double-click `Joybuy Ops.exe`.
 - The browser opens `http://127.0.0.1:8765/`.
@@ -30,5 +30,5 @@ start_windows.bat
 
 ## Build the exe on GitHub
 
-Push this repository to GitHub. The included workflow will build a Windows
-artifact containing `Joybuy Ops.exe`.
+Push this repository to GitHub. The included workflow builds the Windows package
+and publishes it as the `windows-latest` GitHub Release.
