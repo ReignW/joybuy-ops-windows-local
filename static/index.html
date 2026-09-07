@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joybuy 运营工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">J</span>
+      <div><strong>Joybuy</strong><small data-i18n="appName">运营工作台</small></div>
+    </div>
+    <nav id="nav">
+      <button class="nav-item active" data-view="imports" data-i18n="navImports">数据维护</button>
+      <button class="nav-item" data-view="replenishment" data-i18n="navReplenishment">补货建议</button>
+      <button class="nav-item" data-view="apple" data-i18n="navApple">品牌专项</button>
+      <button class="nav-item" data-view="promotion" data-i18n="navPromotion">价格与促销</button>
+      <button class="nav-item" data-view="settings" data-i18n="navSettings">参数配置</button>
+    </nav>
+    <div class="sidebar-note" data-i18n="localOnly">数据仅保存在本机</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">数据维护</h1>
+        <p id="page-subtitle">更新底表、报价、直供规则和 SOA</p>
+      </div>
+      <div class="top-actions">
+        <button class="language-toggle" id="language-toggle">EN</button>
+        <div class="data-date" id="data-date">底表日期 --</div>
+      </div>
+    </header>
+
+    <section class="view active" id="view-imports">
+      <div class="section-intro">
+        <h2 data-i18n="importsTitle">数据维护</h2>
+        <p data-i18n="importsText">按业务规则更新数据。文件可拖入，也可点击选择。</p>
+      </div>
+      <div class="import-grid">
+        <article class="import-card" data-kind="base">
+          <span class="step" data-i18n="daily">每日</span><h3 data-i18n="baseTable">基础底表</h3>
+          <p data-i18n="baseHelp">整表替换，字段名固定。</p>
+          <label class="dropzone"><span data-i18n="chooseBase">选择 base 文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
+          <button class="upload-btn" data-i18n="startImport">开始导入</button>
+        </article>
+        <article class="import-card" data-kind="inventory_aging">
+          <span class="step" data-i18n="asNeeded">按需</span><h3 data-i18n="inventoryAgingTable">真实库存/库龄底表</h3>
+          <p data-i18n="inventoryAgingHelp">独立来源，整表替换；自动识别包含库龄金额字段的库存底表工作表。</p>
+          <label class="dropzone"><span data-i18n="chooseInventoryAging">选择库存库龄文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
+          <button class="upload-btn" data-i18n="startImport">开始导入</button>
+        </article>
+        <article class="import-card" data-kind="quotes">
+          <span class="step" data-i18n="asNeeded">按需</span><h3 data-i18n="supplierQuotes">供应商报价</h3>
+          <p data-i18n="quoteHelp">前四列识别；相同 EAN + 供应商覆盖，其余保留。</p>
+          <label class="dropzone"><span data-i18n="chooseQuote">选择报价文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
+          <div class="card-actions">
+            <button class="upload-btn" data-i18n="startImport">开始导入</button>
+            <button class="danger-outline" id="clear-quotes" data-i18n="clearQuotes">清空报价</button>
+          </div>
+          <div id="quote-summary" class="quote-summary empty"></div>
+        </article>
+        <article class="import-card" data-kind="brand_master">
+          <span class="step" data-i18n="maintain">维护</span><h3 data-i18n="appleMaster">品牌主数据</h3>
+          <p data-i18n="appleMasterHelp">按品牌替换，用于品牌专项补货和型号、子系列、NPI、Part Number 维度。</p>
+          <a class="template-link" href="/api/template?kind=brand_master" data-i18n="downloadCurrentAppleMaster">下载当前品牌主数据</a>
+          <label class="dropzone"><span data-i18n="chooseAppleMaster">选择品牌主数据文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
+          <button class="upload-btn" data-i18n="startImport">开始导入</button>
+        </article>
+        <article class="import-card" data-kind="direct">
+          <span class="step" data-i18n="maintain">维护</span><h3 data-i18n="directRules">直供规则</h3>
+          <p data-i18n="directHelp">按品牌覆盖或新增。</p>
+          <a class="template-link" href="/api/template?kind=direct" data-i18n="downloadCurrentRules">下载当前规则</a>
+          <label class="dropzone"><span data-i18n="chooseRule">选择规则文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
+          <button class="upload-btn" data-i18n="startImport">开始导入</button>
+        </article>
+        <article class="import-card" data-kind="soa">
+          <span class="step" data-i18n="maintain">维护</span><h3>SOA & MSRP</h3>
+          <p data-i18n="soaHelp">本次涉及品牌的历史 SOA 全部替换。</p>
+          <a class="template-link" href="/api/template?kind=soa" data-i18n="downloadTemplate">下载模板</a>
+          <label class="dropzone"><span data-i18n="chooseSoa">选择 SOA 文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
+          <button class="upload-btn" data-i18n="startImport">开始导入</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-replenishment">
+      <div class="section-intro inline">
+        <div><h2 data-i18n="repTitle">补货建议</h2><p data-i18n="repText">默认隐藏无需补货商品，搜索时仍可查询。</p></div>
+        <div class="section-actions">
+          <button class="secondary" id="export-clean" data-i18n="exportClean" disabled>仅导出无风险补货</button>
+          <button class="secondary export-btn" data-module="replenishment" data-i18n="exportCurrent" disabled>导出当前结果</button>
+        </div>
+      </div>
+      <div class="query-gate">
+        <div><strong data-i18n="queryScope">先选择查询范围</strong><small data-i18n="queryScopeHelp">国家和 ERP 均为必填项。</small></div>
+        <select id="rep-query-site"><option value="" data-i18n="chooseCountry">选择国家</option></select>
+        <input id="rep-query-erp" type="text" data-i18n-placeholder="erpPlaceholder" placeholder="输入 ERP 账号">
+        <button class="primary" id="rep-run" data-i18n="startCalculation">开始计算</button>
+      </div>
+      <div class="toolbar">
+        <input id="rep-search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="搜索 SKU、名称、品牌或 EAN">
+        <select id="rep-supplier"><option value="" data-i18n="allSuppliers">全部建议供应商</option></select>
+        <select id="rep-risk-type"><option value="" data-i18n="allRisks">全部风险类型</option></select>
+        <select id="rep-hero">
+          <option value="" data-i18n="allHeroTypes">全部SKU类型</option>
+          <option value="1" data-i18n="heroOnly">仅HERO SKU</option>
+          <option value="0" data-i18n="nonHeroOnly">仅非HERO SKU</option>
+        </select>
+        <label><input id="rep-sourcing" type="checkbox"> <span data-i18n="sourcingOnly">只看需要寻源</span></label>
+        <label><input id="rep-all" type="checkbox"> <span data-i18n="showAll">显示全部</span></label>
+      </div>
+      <div class="table-wrap"><table id="rep-table"></table></div>
+    </section>
+
+    <section class="view" id="view-apple">
+      <div class="section-intro inline">
+        <div><h2 data-i18n="appleTitle">品牌专项</h2><p data-i18n="appleText">按品牌、型号、子系列、NPI 和 Part Number 复核补货，并观察供应商市场价趋势。</p></div>
+        <button class="secondary" id="apple-export" data-i18n="exportCurrent" disabled>导出当前结果</button>
+      </div>
+      <div class="query-gate">
+        <div><strong data-i18n="queryScope">先选择查询范围</strong><small data-i18n="appleQueryHelp">国家和 ERP 必填；专项视角会沿用当前补货逻辑，再叠加品牌主数据。</small></div>
+        <select id="apple-query-site"><option value="" data-i18n="chooseCountry">选择国家</option></select>
+        <input id="apple-query-erp" type="text" data-i18n-placeholder="erpPlaceholder" placeholder="输入 ERP 账号">
+        <button class="primary" id="apple-run" data-i18n="startCalculation">开始计算</button>
+      </div>
+      <div class="panel apple-design-note">
+        <strong data-i18n="appleDesignTitle">建议实现方式</strong>
+        <p data-i18n="appleDesignText">该模块独立于普通补货：先用底表和报价计算补货，再用品牌主数据识别品牌、型号、NPI、大促属性和 Part Number，并用报价历史展示市场价日变化。</p>
+      </div>
+      <div class="toolbar">
+        <input id="apple-search" type="search" data-i18n-placeholder="appleSearchPlaceholder" placeholder="搜索 SKU、型号、Part Number、EAN 或名称">
+        <select id="apple-master-brand"><option value="" data-i18n="allMasterBrands">全部品牌</option></select>
+        <select id="apple-model"><option value="" data-i18n="allModels">全部型号</option></select>
+        <select id="apple-flag"><option value="" data-i18n="allMarketingFlags">全部 Marketing Flag</option></select>
+        <select id="apple-npi"><option value="" data-i18n="allNpi">全部 NPI</option></select>
+        <select id="apple-supplier"><option value="" data-i18n="allSuppliers">全部建议供应商</option></select>
+        <label><input id="apple-needed" type="checkbox"> <span data-i18n="onlyNeeded">只看需要补货</span></label>
+      </div>
+      <div class="metric-grid apple-metrics" id="apple-metrics"></div>
+      <div class="table-wrap"><table id="apple-table"></table></div>
+    </section>
+
+    <section class="view" id="view-promotion">
+      <div class="section-intro inline">
+        <div><h2 data-i18n="promoTitle">价格与促销</h2><p data-i18n="promoText">无库存且无在途商品不进入本模块。</p></div>
+        <button class="secondary export-btn" data-module="promotion" data-i18n="exportCurrent" disabled>导出当前结果</button>
+      </div>
+      <div class="query-gate">
+        <div><strong data-i18n="queryScope">先选择查询范围</strong><small data-i18n="queryScopeHelp">国家和 ERP 均为必填项。</small></div>
+        <select id="promo-query-site"><option value="" data-i18n="chooseCountry">选择国家</option></select>
+        <input id="promo-query-erp" type="text" data-i18n-placeholder="erpPlaceholder" placeholder="输入 ERP 账号">
+        <button class="primary" id="promo-run" data-i18n="startCalculation">开始计算</button>
+      </div>
+      <details class="panel promo-calendar-panel" open>
+        <summary><span data-i18n="promoCalendarTitle">促销日历</span><small data-i18n="promoCalendarHelp">按品牌查看 SOA/MSRP 活动，点击品牌筛选下方 SKU。</small></summary>
+        <div id="promo-calendar"></div>
+      </details>
+      <div id="promo-calendar-filter"></div>
+      <div class="toolbar">
+        <input id="promo-search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="搜索 SKU、名称、品牌或 EAN">
+        <select id="promo-risk-type"><option value="" data-i18n="allRisks">全部风险类型</option></select>
+        <select id="promo-hero">
+          <option value="" data-i18n="allHeroTypes">全部SKU类型</option>
+          <option value="1" data-i18n="heroOnly">仅HERO SKU</option>
+          <option value="0" data-i18n="nonHeroOnly">仅非HERO SKU</option>
+        </select>
+        <select id="promo-tag">
+          <option value="" data-i18n="allPromotionTags">全部推广标签</option>
+          <option value="1" data-i18n="promotionTagOnly">仅推广标签</option>
+          <option value="0" data-i18n="noPromotionTag">无推广标签</option>
+        </select>
+        <label><input id="promo-all" type="checkbox"> <span data-i18n="showAll">显示全部</span></label>
+      </div>
+      <div class="table-wrap"><table id="promo-table"></table></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="section-intro inline">
+        <div><h2 data-i18n="settingsTitle">参数配置</h2><p data-i18n="settingsText">修改后会影响下一次页面计算和导出。</p></div>
+        <button class="primary" id="save-settings" data-i18n="saveSettings">保存参数</button>
+      </div>
+      <form id="settings-form" class="settings-grid"></form>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

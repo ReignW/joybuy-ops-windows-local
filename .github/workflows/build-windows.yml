@@ -1,0 +1,46 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Build Joybuy Ops.exe
+        run: >
+          pyinstaller
+          --noconfirm
+          --onedir
+          --windowed
+          --name "Joybuy Ops"
+          --add-data "static;static"
+          windows_launcher.py
+
+      - name: Add release documents
+        shell: pwsh
+        run: |
+          Copy-Item README.md "dist/Joybuy Ops/README.md"
+          Copy-Item README_WINDOWS.md "dist/Joybuy Ops/README_WINDOWS.md"
+          Copy-Item CHANGELOG.md "dist/Joybuy Ops/CHANGELOG.md"
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: joybuy-ops-windows-local
+          path: "dist/Joybuy Ops"
