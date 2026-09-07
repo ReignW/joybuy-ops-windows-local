@@ -650,8 +650,8 @@ function queryString(module, overrides = {}) {
   return params.toString();
 }
 
-async function loadQueryOptions() {
-  if (!state.queryOptions) state.queryOptions = await api("/api/query-options");
+async function loadQueryOptions(force = false) {
+  if (force || !state.queryOptions) state.queryOptions = await api("/api/query-options");
   updateSelect("#rep-query-site", state.queryOptions.sites, tr("chooseCountry"));
   updateSelect("#apple-query-site", state.queryOptions.sites, tr("chooseCountry"));
   updateSelect("#promo-query-site", state.queryOptions.sites, tr("chooseCountry"));
@@ -1152,6 +1152,10 @@ async function upload(card) {
     toast(`${summary}: ${tr("success")} ${result.imported}, ${tr("skipped")} ${result.skipped}`);
     input.value = "";
     await loadStatus();
+    if (card.dataset.kind === "base") {
+      state.queryOptions = null;
+      await loadQueryOptions(true);
+    }
   } catch (error) { toast(error.message, true); }
   finally { button.disabled = false; button.textContent = tr("startImport"); }
 }

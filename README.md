@@ -51,6 +51,7 @@ Runtime logs are stored here:
 - The ready-to-use Windows package is published under **Releases** as `Joybuy-Ops-Windows.zip`.
 - If a colleague only downloads the source code, they will not see the packaged `.exe`.
 - If Chrome shows `ERR_EMPTY_RESPONSE`, close any old `Joybuy Ops.exe` process in Task Manager, download the latest release again, and check the log file above.
+- If a base import succeeds but the country dropdown is empty, refresh the page or download the latest release; current builds refresh country options automatically after base import.
 
 ## Manual Fallback
 
