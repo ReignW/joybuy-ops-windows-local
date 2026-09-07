@@ -1,4 +1,6 @@
-# Joybuy 运营工作台
+# joybuy-ops-windows-local
+
+Joybuy 运营工作台 Windows 本地版。
 
 一个本地运行的补货、供应商寻源和价格促销管理工具。数据保存在项目内的
 `data/joybuy_ops.db`，不会上传到外部服务。
