@@ -39,6 +39,8 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item README.md "dist/Joybuy Ops/README.md"
+          Copy-Item README.zh-CN.md "dist/Joybuy Ops/README.zh-CN.md"
+          Copy-Item README.en.md "dist/Joybuy Ops/README.en.md"
           Copy-Item README_WINDOWS.md "dist/Joybuy Ops/README_WINDOWS.md"
           Copy-Item CHANGELOG.md "dist/Joybuy Ops/CHANGELOG.md"
 

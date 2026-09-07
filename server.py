@@ -1504,7 +1504,62 @@ def import_soa(filename, data):
 
 
 def template_csv(kind):
-    if kind == "direct":
+    if kind == "base":
+        sample = {
+            "item_sku_id": "10000001",
+            "item_sku_name": "Demo SKU Name",
+            "brandname_en": "Apple",
+            "brandname_cn": "Apple",
+            "warehouse_id": "1",
+            "warehouse_name": "DE Warehouse",
+            "site": "DE",
+            "team_id": "DE-Team",
+            "dt_day": "2026-09-07",
+            "sku_status_cd": "3001",
+            "item_first_cate_name": "Electronics",
+            "item_second_cate_name": "Mobile",
+            "item_third_cate_name": "Smartphones",
+            "item_fourth_cate_name": "Smartphones",
+            "sku_status_name": "上柜",
+            "canuse_qtty": "10",
+            "stock_qtty": "10",
+            "intransit_qtty": "5",
+            "jd_price": "699.00",
+            "promotion_price": "679.00",
+            "org_inventory_unit_price": "500.00",
+            "org_inventory_unit_price_vat": "595.00",
+            "upc": "0123456789012",
+            "barcode": "0123456789012;1234567890123",
+            "purchaser_erp_acct": "buyer_erp",
+            "saler_erp_acct": "seller_erp",
+            "sale_qtty_7days": "5",
+            "sale_qtty_14days": "8",
+            "sale_qtty_30days": "15",
+            "gmv_7days": "3395",
+            "gmv_14days": "5432",
+            "gmv_30days": "10185",
+            "mdse_margin_7days": "300",
+            "mdse_margin_14days": "480",
+            "mdse_margin_30days": "900",
+            "onshelf_instock_days_in7days": "7",
+            "onshelf_instock_days_in14days": "14",
+            "onshelf_instock_days_in30days": "30",
+        }
+        rows = [
+            BASE_COLUMNS,
+            [sample.get(column, "") for column in BASE_COLUMNS],
+        ]
+    elif kind == "quotes":
+        rows = [
+            ["EAN", "SKU Name", "Net Purchase Price", "Supplier"],
+            ["0123456789012", "Demo SKU Name", "500.00", "Demo Supplier"],
+        ]
+    elif kind in {"brand_master", "brand_master_template", "apple_master_template"}:
+        rows = [
+            ["Brand", "SKU-更新版", "model", "Marketing Flag", "NPI", "Part Number", "UPC/EAN", "Description"],
+            ["Apple", "10000001", "iPhone", "iPhone 17", "NPI", "MG000ZD/A", "0123456789012", "Demo iPhone SKU"],
+        ]
+    elif kind in {"direct", "direct_template"}:
         rows = [
             ["品牌", "是否直供", "指定供应商", "是否有SOA"],
             ["Apple", "是", "示例供应商", "是"],

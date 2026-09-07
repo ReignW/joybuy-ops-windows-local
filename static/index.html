@@ -43,6 +43,8 @@
         <article class="import-card" data-kind="base">
           <span class="step" data-i18n="daily">每日</span><h3 data-i18n="baseTable">基础底表</h3>
           <p data-i18n="baseHelp">整表替换，字段名固定。</p>
+          <a class="template-link" href="https://joybuy-easybi.jd.com/preview/5810?system=bi-new&amp;sheet-id=kQLbxr-Ic9" target="_blank" rel="noopener" data-i18n="openBaseSource">打开底表数据源</a>
+          <a class="template-link" href="/api/template?kind=base" data-i18n="downloadBaseTemplate">下载底表模板</a>
           <label class="dropzone"><span data-i18n="chooseBase">选择 base 文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
           <button class="upload-btn" data-i18n="startImport">开始导入</button>
         </article>
@@ -55,6 +57,7 @@
         <article class="import-card" data-kind="quotes">
           <span class="step" data-i18n="asNeeded">按需</span><h3 data-i18n="supplierQuotes">供应商报价</h3>
           <p data-i18n="quoteHelp">前四列识别；相同 EAN + 供应商覆盖，其余保留。</p>
+          <a class="template-link" href="/api/template?kind=quotes" data-i18n="downloadQuoteTemplate">下载报价模板</a>
           <label class="dropzone"><span data-i18n="chooseQuote">选择报价文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
           <div class="card-actions">
             <button class="upload-btn" data-i18n="startImport">开始导入</button>
@@ -66,6 +69,7 @@
           <span class="step" data-i18n="maintain">维护</span><h3 data-i18n="appleMaster">品牌主数据</h3>
           <p data-i18n="appleMasterHelp">按品牌替换，用于品牌专项补货和型号、子系列、NPI、Part Number 维度。</p>
           <a class="template-link" href="/api/template?kind=brand_master" data-i18n="downloadCurrentAppleMaster">下载当前品牌主数据</a>
+          <a class="template-link" href="/api/template?kind=brand_master_template" data-i18n="downloadBrandMasterTemplate">下载品牌主数据模板</a>
           <label class="dropzone"><span data-i18n="chooseAppleMaster">选择品牌主数据文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
           <button class="upload-btn" data-i18n="startImport">开始导入</button>
         </article>
@@ -73,6 +77,7 @@
           <span class="step" data-i18n="maintain">维护</span><h3 data-i18n="directRules">直供规则</h3>
           <p data-i18n="directHelp">按品牌覆盖或新增。</p>
           <a class="template-link" href="/api/template?kind=direct" data-i18n="downloadCurrentRules">下载当前规则</a>
+          <a class="template-link" href="/api/template?kind=direct_template" data-i18n="downloadDirectTemplate">下载直供规则模板</a>
           <label class="dropzone"><span data-i18n="chooseRule">选择规则文件</span><input type="file" accept=".csv,.xlsx,.xlsm"></label>
           <button class="upload-btn" data-i18n="startImport">开始导入</button>
         </article>

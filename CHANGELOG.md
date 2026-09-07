@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-09-07
+
+- Added built-in EasyBI base data source link to the Data Management page.
+- Added built-in downloadable templates for Base, Supplier Quotes, Brand Master Data, Direct-Supply Rules, and SOA & MSRP.
+- Reworked GitHub documentation into a concise root README plus detailed Chinese and English user guides.
+- Updated the Windows release workflow so the packaged zip includes both user guides.
+
 ## 2026-09-02
 
 - Added an independent True Inventory / Aging Base import entry in Data Management.
