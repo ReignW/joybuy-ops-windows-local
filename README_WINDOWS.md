@@ -17,8 +17,17 @@ All imported business data is stored on the user's own computer:
 %LOCALAPPDATA%\JoybuyOps\data\joybuy_ops.db
 ```
 
+Runtime logs are stored here:
+
+```text
+%LOCALAPPDATA%\JoybuyOps\logs\joybuy_ops.log
+```
+
 The GitHub project does not include the owner's local database, supplier quotes,
 base table, SOA data, or generated reports.
+
+If Chrome shows `ERR_EMPTY_RESPONSE`, close any old `Joybuy Ops.exe` process in
+Task Manager, download the latest release again, and check the log file above.
 
 ## Manual script fallback
 

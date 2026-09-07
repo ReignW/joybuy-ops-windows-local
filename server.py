@@ -30,6 +30,15 @@ else:
 STATIC_DIR = ROOT / "static"
 DB_PATH = DATA_DIR / "joybuy_ops.db"
 
+if getattr(sys, "frozen", False) and (sys.stdout is None or sys.stderr is None):
+    log_dir = DATA_DIR.parent / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log_file = open(log_dir / "joybuy_ops.log", "a", encoding="utf-8", buffering=1)
+    if sys.stdout is None:
+        sys.stdout = log_file
+    if sys.stderr is None:
+        sys.stderr = log_file
+
 DEFAULT_SETTINGS = {
     "forecast_days": 28,
     "forecast_weight_7": 0.50,
@@ -4049,7 +4058,10 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*args, directory=str(STATIC_DIR), **kwargs)
 
     def log_message(self, fmt, *args):
-        sys.stdout.write("[%s] %s\n" % (self.log_date_time_string(), fmt % args))
+        try:
+            sys.stdout.write("[%s] %s\n" % (self.log_date_time_string(), fmt % args))
+        except Exception:
+            pass
 
     def send_json(self, payload, status=200):
         body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")

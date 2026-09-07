@@ -29,6 +29,12 @@ After a user imports files, local data is stored on that user's own Windows comp
 
 This includes base tables, supplier quotes, SOA / MSRP data, direct-supply rules, brand master data, and inventory-aging data.
 
+Runtime logs are stored here:
+
+```text
+%LOCALAPPDATA%\JoybuyOps\logs\joybuy_ops.log
+```
+
 ## Included Modules
 
 - Data import and maintenance
@@ -44,6 +50,7 @@ This includes base tables, supplier quotes, SOA / MSRP data, direct-supply rules
 - GitHub Actions builds the Windows `.exe` automatically after each push to `main`.
 - The ready-to-use Windows package is published under **Releases** as `Joybuy-Ops-Windows.zip`.
 - If a colleague only downloads the source code, they will not see the packaged `.exe`.
+- If Chrome shows `ERR_EMPTY_RESPONSE`, close any old `Joybuy Ops.exe` process in Task Manager, download the latest release again, and check the log file above.
 
 ## Manual Fallback
 
